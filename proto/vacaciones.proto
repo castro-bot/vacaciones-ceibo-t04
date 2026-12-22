@@ -1,0 +1,27 @@
+syntax = "proto3";
+package vacaciones;
+
+service Saldos {
+  rpc Consultar (Empleado) returns (Saldo);
+  rpc Descontar (Peticion) returns (Registro);
+}
+
+message Empleado { string empleado = 1; }
+message Saldo {
+  string empleado = 1;
+  int32 disponible = 2;
+}
+message Peticion {
+  string empleado = 1;
+  int32 dias = 2;
+  string solicitante = 3;
+  string clave = 4;
+}
+message Registro {
+  string id = 1;
+  string empleado = 2;
+  int32 dias = 3;
+  string solicitante = 4;
+  int32 disponible = 5;
+  bool repetida = 6;
+}
