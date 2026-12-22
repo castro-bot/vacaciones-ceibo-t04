@@ -1,0 +1,28 @@
+services:
+  saldos:
+    build: .
+    command: ["node", "dist/saldos.js"]
+    environment:
+      RETARDO_MS: "${RETARDO_MS:-0}"
+    ports:
+      - "3001:3001"
+      - "50051:50051"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3001/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+  solicitudes:
+    build: .
+    depends_on:
+      saldos:
+        condition: service_healthy
+    environment:
+      SALDOS_GRPC: "saldos:50051"
+    ports:
+      - "3000:3000"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
